@@ -1,7 +1,8 @@
 # Design System Reference
 ## design-System-shadcn
 
-> **Figma source:** https://www.figma.com/design/4lw5rOErGID8U4pG1l5nes/design-System-shadcn?node-id=605-1271
+> **Figma source:** {{FIGMA_DESIGN_SYSTEM_URL}}
+> <!-- Configured value: https://www.figma.com/design/4lw5rOErGID8U4pG1l5nes/design-System-shadcn?node-id=605-1271 -->
 > **Extracted:** 2026-03-23
 > **Font:** Inter (Google Fonts) — the only typeface used across the entire system
 

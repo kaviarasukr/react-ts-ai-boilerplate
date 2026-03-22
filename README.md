@@ -1,46 +1,147 @@
-# Getting Started with Create React App
+# {{APP_NAME}} — React + TypeScript + shadcn Boilerplate
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A production-ready boilerplate for AI-assisted UI development. Designed so AI tools generate
+clean, isolated UI components while developers retain full control of business logic.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Tech Stack
 
-### `npm start`
+| Layer | Technology |
+|---|---|
+| Framework | React 18 + TypeScript |
+| Design System | shadcn/ui |
+| Styling | CSS Custom Properties (no Tailwind runtime) |
+| Font | Inter |
+| Icons | lucide-react |
+| Tunnel | ngrok |
+| AI Tools | Claude Code, Codex, Stitch |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Two-Zone Architecture
 
-### `npm test`
+The core idea: **AI writes UI. Developers write logic. Neither breaks the other.**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+src/
+├── ui-generated/        ← AI ZONE — safe to regenerate any time
+│   ├── components/      ← *.generated.tsx — pure presentational UI
+│   ├── types/           ← TypeScript prop interfaces (the contract)
+│   ├── manifest.ts      ← Registry of every generated component
+│   └── index.ts         ← Barrel exports
+│
+└── app/                 ← DEVELOPER ZONE — never overwritten by AI
+    ├── components/      ← *Container.tsx — business logic wrappers
+    ├── hooks/           ← Custom React hooks
+    ├── services/        ← API calls
+    └── types/           ← App-level type extensions
+```
 
-### `npm run build`
+### How It Works
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+AI generates:                     Developer wires up:
+Button.generated.tsx   ──────►   ButtonContainer.tsx
+  - renders the button              - handles onClick API call
+  - uses CSS variables              - manages loading state
+  - follows Figma exactly           - passes data as props
+  - NO business logic               - NO styling decisions
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The **manifest** (`src/ui-generated/manifest.ts`) tracks every component:
+- `needs-container` → AI generated it, developer hasn't wired it yet
+- `integrated` → fully connected and in use
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## How AI Generates UI Without Breaking Developer Code
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+1. AI reads `CLAUDE.md` and all files in `guidelines/` for project rules
+2. AI reads the Figma design system for exact tokens (colors, spacing, type)
+3. AI generates a `*.generated.tsx` file — pure UI, no API calls, CSS vars only
+4. AI updates `manifest.ts` and exports from `index.ts`
+5. Developer creates a `*Container.tsx` to add logic
+6. AI never touches the container — only the generated file
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The prop interface (in `src/ui-generated/types/`) is the contract between both zones.
+AI can regenerate the UI component any time without affecting the container.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+---
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Compatible AI Tools
 
-## Learn More
+| Tool | How to use |
+|---|---|
+| **Claude Code** | `.mcp.json` + `CLAUDE.md` — reads all guidelines automatically |
+| **Codex** | Use `CLAUDE.md` as system prompt, point at `guidelines/` folder |
+| **Stitch** | Connect to Figma file, use design system URL for variables |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Quick Start in 5 Steps
+
+**1. Clone and enter the project**
+```bash
+git clone <repo-url> my-app && cd my-app
+```
+
+**2. Run the setup wizard**
+```cmd
+scripts\setup.bat
+```
+Enter your app name, Figma API key, Figma URLs, and ngrok token when prompted.
+
+**3. Start the development environment**
+```cmd
+start.bat
+```
+Opens npm and ngrok in separate windows automatically.
+
+**4. Open in your AI tool**
+```bash
+claude  # Claude Code reads CLAUDE.md automatically
+```
+
+**5. Ask AI to generate a component**
+```
+Generate a Login screen with email + password inputs and a submit button,
+following the Figma design system.
+```
+
+The AI generates the component, updates the manifest, and confirms the app still runs.
+
+---
+
+## Project Files
+
+| File | Purpose |
+|---|---|
+| `CLAUDE.md` | AI context — master index and golden rules |
+| `SETUP.md` | Detailed setup instructions |
+| `guidelines/` | All coding, styling, and workflow rules |
+| `.env.example` | Required environment variables template |
+| `scripts/setup.bat` | Interactive setup wizard |
+| `start.bat` | Launch npm + ngrok together |
+| `src/styles/theme.css` | All design tokens as CSS variables |
+| `src/ui-generated/manifest.ts` | Component registry |
+
+---
+
+## Environment Variables
+
+Copy `.env.example` to `.env` and fill in:
+
+```env
+FIGMA_API_KEY=your_figma_api_key_here
+FIGMA_DESIGN_SYSTEM_URL=your_figma_design_system_url_here
+FIGMA_OUTPUT_FILE_URL=your_figma_output_file_url_here
+NGROK_AUTH_TOKEN=your_ngrok_token_here
+APP_NAME=your_app_name_here
+```
+
+---
+
+## License
+
+MIT — use freely for personal and commercial projects.

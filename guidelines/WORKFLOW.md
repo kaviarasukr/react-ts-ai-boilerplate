@@ -24,6 +24,21 @@ After every file creation or edit:
 
 ---
 
+## Local Preview & Sharing Verification
+
+After every generation:
+
+1. Check localhost:3000 is running with: `curl -s http://localhost:3000`
+2. Check for browser console errors
+3. Verify both light and dark mode work
+4. Verify mobile responsive layout works
+
+> **Note:** ngrok URL (`https://unexacting-crosby-unswayed.ngrok-free.app`) forwards to localhost:3000 —
+> if localhost works, ngrok works automatically.
+> Claude does not need to check ngrok separately — localhost check is enough.
+
+---
+
 ## Git Commit Rules
 
 - Always create a Git commit before making major changes

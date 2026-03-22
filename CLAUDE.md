@@ -1,10 +1,14 @@
+Add this line at the very top of CLAUDE.md:
+> ⚠️ NEW SESSION? Read guidelines/SESSION_START.md first before anything else. 
+
 # CLAUDE.md — Project Master Index
-# my-app | React + TypeScript | shadcn Design System
+# {{APP_NAME}} | React + TypeScript | shadcn Design System
 
 ---
 
 ## Figma Design System
-Reference: https://www.figma.com/design/4lw5rOErGID8U4pG1l5nes/design-System-shadcn?node-id=605-1271
+Reference: {{FIGMA_DESIGN_SYSTEM_URL}}
+<!-- Configured value: https://www.figma.com/design/4lw5rOErGID8U4pG1l5nes/design-System-shadcn?node-id=605-1271 -->
 Always read Figma before generating any new UI component. Never invent styles that already exist there.
 
 ---
