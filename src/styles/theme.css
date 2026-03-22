@@ -1,0 +1,390 @@
+/**
+ * src/styles/theme.css
+ * Design system CSS custom properties (tokens) for light and dark mode.
+ * Every color, radius, shadow, spacing, and typography value MUST come from here.
+ *
+ * Source: Figma — design-System-shadcn (node 605-1271)
+ * Extracted: 2026-03-23
+ *
+ * Rules:
+ *   - NEVER hardcode hex/rgb values in components — always use var(--token-name)
+ *   - Light mode tokens live on :root
+ *   - Dark mode tokens live on [data-theme="dark"]
+ *   - System preference fallback via @media (prefers-color-scheme: dark)
+ *   - Manual toggle sets data-theme attribute on <html> element
+ */
+
+/* ─── Light Mode (default) ─────────────────────────────────────────────────── */
+:root {
+  /* ── Background & Surface ─────────────────────────────────────────────────── */
+  --background:          #F8FAFC;   /* slate-50  — page background              */
+  --background-subtle:   #F1F5F9;   /* slate-100 — subtle section bg            */
+  --background-muted:    #E2E8F0;   /* slate-200 — muted region bg              */
+  --surface:             #FFFFFF;   /* card / panel surface                     */
+  --surface-raised:      #FFFFFF;   /* elevated card                            */
+  --surface-overlay:     #FFFFFF;   /* dropdown / popover surface               */
+
+  /* ── Foreground / Text ────────────────────────────────────────────────────── */
+  --foreground:          #020618;   /* near-black — primary body text           */
+  --foreground-muted:    #62748E;   /* slate-500  — secondary/caption text      */
+  --foreground-subtle:   #94A3B8;   /* slate-400  — placeholder / disabled text */
+  --foreground-inverted: #FFFFFF;   /* text on dark/primary surfaces            */
+
+  /* ── Primary Brand ────────────────────────────────────────────────────────── */
+  --primary:             #155DFC;   /* blue — interactive primary               */
+  --primary-hover:       #1250D6;   /* slightly darker on hover                 */
+  --primary-active:      #0E42B0;   /* darker on press                          */
+  --primary-subtle:      #EFF6FF;   /* blue-50 — primary ghost background       */
+  --primary-accent:      #BEDBFF;   /* blue-200 — subtle border / accent        */
+  --primary-foreground:  #FFFFFF;   /* text on primary bg                       */
+
+  /* ── Secondary ────────────────────────────────────────────────────────────── */
+  --secondary:           #F1F5F9;   /* slate-100                                */
+  --secondary-hover:     #E2E8F0;   /* slate-200                                */
+  --secondary-active:    #CBD5E1;   /* slate-300                                */
+  --secondary-foreground:#0F172B;   /* slate-900 — text on secondary bg         */
+
+  /* ── Destructive / Danger ─────────────────────────────────────────────────── */
+  --destructive:         #E7000B;   /* red-600                                  */
+  --destructive-hover:   #C00009;   /* red-700                                  */
+  --destructive-active:  #9A0007;   /* red-800                                  */
+  --destructive-subtle:  #FEF2F2;   /* red-50 — destructive ghost bg            */
+  --destructive-accent:  #FFC9C9;   /* red-200 — subtle border / accent         */
+  --destructive-foreground: #FFFFFF;
+
+  /* ── Success ──────────────────────────────────────────────────────────────── */
+  --success:             #009966;   /* green-600                                */
+  --success-hover:       #007A52;   /* green-700                                */
+  --success-subtle:      #ECFDF5;   /* green-50 — success ghost bg              */
+  --success-accent:      #A4F4CF;   /* green-200 — subtle border / accent       */
+  --success-foreground:  #FFFFFF;
+
+  /* ── Warning ──────────────────────────────────────────────────────────────── */
+  --warning:             #E17100;   /* amber-600                                */
+  --warning-hover:       #B85E00;   /* amber-700                                */
+  --warning-subtle:      #FFFBEB;   /* amber-50 — warning ghost bg              */
+  --warning-accent:      #FEE685;   /* amber-200 — subtle border / accent       */
+  --warning-foreground:  #FFFFFF;
+
+  /* ── Info ─────────────────────────────────────────────────────────────────── */
+  --info:                #155DFC;   /* same as primary                          */
+  --info-hover:          #1250D6;
+  --info-subtle:         #EFF6FF;   /* blue-50                                  */
+  --info-accent:         #BEDBFF;   /* blue-200                                 */
+  --info-foreground:     #FFFFFF;
+
+  /* ── Border ───────────────────────────────────────────────────────────────── */
+  --border:              #E2E8F0;   /* slate-200                                */
+  --border-strong:       #CBD5E1;   /* slate-300                                */
+  --border-focus:        #155DFC;   /* primary for focus rings                  */
+
+  /* ── Input ────────────────────────────────────────────────────────────────── */
+  --input-background:    #FFFFFF;
+  --input-border:        #E2E8F0;   /* slate-200                                */
+  --input-border-focus:  #155DFC;
+  --input-border-error:  #E7000B;
+  --input-placeholder:   #94A3B8;   /* slate-400                                */
+
+  /* ── Accent ───────────────────────────────────────────────────────────────── */
+  --accent:              #F1F5F9;   /* slate-100                                */
+  --accent-foreground:   #0F172B;   /* slate-900                                */
+
+  /* ── Muted ────────────────────────────────────────────────────────────────── */
+  --muted:               #F1F5F9;   /* slate-100                                */
+  --muted-foreground:    #62748E;   /* slate-500                                */
+
+  /* ── Ring / Focus ─────────────────────────────────────────────────────────── */
+  --ring:                #155DFC;
+  --ring-offset:         #F8FAFC;   /* matches page background                  */
+
+  /* ── Overlay ──────────────────────────────────────────────────────────────── */
+  --overlay:             rgba(0, 0, 0, 0.8);   /* modal / drawer scrim         */
+
+  /* ── Shadows ──────────────────────────────────────────────────────────────── */
+  --shadow-xs:           0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm:           0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+  --shadow-md:           0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg:           0 10px 15px -3px rgba(0, 0, 0, 0.10), 0 4px 6px -4px rgba(0, 0, 0, 0.06);
+  --shadow-xl:           0 20px 25px -5px rgba(0, 0, 0, 0.10), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+  --shadow-inner:        inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+
+  /* ── Border Radius ────────────────────────────────────────────────────────── */
+  --radius:              0.375rem;  /* 6px  — shadcn base radius variable       */
+  --radius-none:         0;
+  --radius-xs:           0.125rem;  /* 2px  */
+  --radius-sm:           0.25rem;   /* 4px  */
+  --radius-md:           0.375rem;  /* 6px  — default component radius          */
+  --radius-lg:           0.5rem;    /* 8px  */
+  --radius-xl:           0.75rem;   /* 12px */
+  --radius-2xl:          1rem;      /* 16px */
+  --radius-full:         9999px;
+
+  /* ── Spacing (8px grid) ───────────────────────────────────────────────────── */
+  --space-px:  1px;
+  --space-0:   0;
+  --space-1:   0.25rem;   /*  4px */
+  --space-2:   0.5rem;    /*  8px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+
+  /* ── Typography ───────────────────────────────────────────────────────────── */
+  --font-sans:   'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:   'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Font sizes (Figma: 12, 14, 16, 18, 20, 36) */
+  --text-xs:     0.75rem;    /* 12px */
+  --text-sm:     0.875rem;   /* 14px */
+  --text-base:   1rem;       /* 16px */
+  --text-lg:     1.125rem;   /* 18px */
+  --text-xl:     1.25rem;    /* 20px */
+  --text-2xl:    1.5rem;     /* 24px */
+  --text-3xl:    1.875rem;   /* 30px */
+  --text-4xl:    2.25rem;    /* 36px — used in hero headings */
+  --text-5xl:    3rem;       /* 48px */
+
+  /* Line heights (Figma text styles) */
+  --leading-xs:      1.333;   /* 12px → 16px  */
+  --leading-sm:      1.4286;  /* 14px → 20px  */
+  --leading-base:    1.5;     /* 16px → 24px  */
+  --leading-lg:      1.5556;  /* 18px → 28px  */
+  --leading-xl:      1.4;     /* 20px → 28px  */
+  --leading-4xl:     1.1111;  /* 36px → 40px  */
+  /* Generic aliases */
+  --leading-tight:   1.25;
+  --leading-snug:    1.375;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose:   2;
+
+  /* Font weights (Figma: 400, 500, 600) */
+  --font-thin:       100;
+  --font-light:      300;
+  --font-normal:     400;
+  --font-medium:     500;
+  --font-semibold:   600;
+  --font-bold:       700;
+  --font-extrabold:  800;
+
+  /* ── Transitions ──────────────────────────────────────────────────────────── */
+  --transition-fast:   150ms ease;
+  --transition-base:   200ms ease;
+  --transition-slow:   300ms ease;
+  --transition-colors: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+
+  /* ── Z-index ──────────────────────────────────────────────────────────────── */
+  --z-base:      0;
+  --z-raised:    10;
+  --z-dropdown:  100;
+  --z-sticky:    200;
+  --z-overlay:   300;
+  --z-modal:     400;
+  --z-popover:   500;
+  --z-toast:     600;
+  --z-tooltip:   700;
+
+  /* ── Breakpoints (reference only — use in media queries, not var()) ───────── */
+  /* mobile:  320px – 767px  */
+  /* tablet:  768px – 1023px */
+  /* desktop: 1024px – 1440px */
+  /* wide:    1441px – 1920px */
+}
+
+/* ─── Dark Mode (manual toggle via data-theme="dark") ──────────────────────── */
+[data-theme="dark"] {
+  /* ── Background & Surface ─────────────────────────────────────────────────── */
+  --background:          #0a0a0a;
+  --background-subtle:   #111111;
+  --background-muted:    #1a1a1a;
+  --surface:             #141414;
+  --surface-raised:      #1f1f1f;
+  --surface-overlay:     #1f1f1f;
+
+  /* ── Foreground / Text ────────────────────────────────────────────────────── */
+  --foreground:          #fafafa;
+  --foreground-muted:    #a1a1aa;
+  --foreground-subtle:   #71717a;
+  --foreground-inverted: #0a0a0a;
+
+  /* ── Primary Brand ────────────────────────────────────────────────────────── */
+  --primary:             #3b9eff;
+  --primary-hover:       #60b0ff;
+  --primary-active:      #7dc0ff;
+  --primary-subtle:      #0f2340;
+  --primary-accent:      #1e3a5f;
+  --primary-foreground:  #ffffff;
+
+  /* ── Secondary ────────────────────────────────────────────────────────────── */
+  --secondary:           #27272a;
+  --secondary-hover:     #3f3f46;
+  --secondary-active:    #52525b;
+  --secondary-foreground:#fafafa;
+
+  /* ── Destructive / Danger ─────────────────────────────────────────────────── */
+  --destructive:         #f87171;
+  --destructive-hover:   #fca5a5;
+  --destructive-active:  #fecaca;
+  --destructive-subtle:  #2a1515;
+  --destructive-accent:  #7f1d1d;
+  --destructive-foreground: #0a0a0a;
+
+  /* ── Success ──────────────────────────────────────────────────────────────── */
+  --success:             #4ade80;
+  --success-hover:       #86efac;
+  --success-subtle:      #0f2a1a;
+  --success-accent:      #14532d;
+  --success-foreground:  #0a0a0a;
+
+  /* ── Warning ──────────────────────────────────────────────────────────────── */
+  --warning:             #fbbf24;
+  --warning-hover:       #fcd34d;
+  --warning-subtle:      #2a1f00;
+  --warning-accent:      #78350f;
+  --warning-foreground:  #0a0a0a;
+
+  /* ── Info ─────────────────────────────────────────────────────────────────── */
+  --info:                #38bdf8;
+  --info-hover:          #7dd3fc;
+  --info-subtle:         #0c1f2a;
+  --info-accent:         #0c4a6e;
+  --info-foreground:     #0a0a0a;
+
+  /* ── Border ───────────────────────────────────────────────────────────────── */
+  --border:              #27272a;
+  --border-strong:       #3f3f46;
+  --border-focus:        #3b9eff;
+
+  /* ── Input ────────────────────────────────────────────────────────────────── */
+  --input-background:    #141414;
+  --input-border:        #3f3f46;
+  --input-border-focus:  #3b9eff;
+  --input-border-error:  #f87171;
+  --input-placeholder:   #52525b;
+
+  /* ── Accent ───────────────────────────────────────────────────────────────── */
+  --accent:              #27272a;
+  --accent-foreground:   #fafafa;
+
+  /* ── Muted ────────────────────────────────────────────────────────────────── */
+  --muted:               #27272a;
+  --muted-foreground:    #a1a1aa;
+
+  /* ── Ring / Focus ─────────────────────────────────────────────────────────── */
+  --ring:                #3b9eff;
+  --ring-offset:         #0a0a0a;
+
+  /* ── Overlay ──────────────────────────────────────────────────────────────── */
+  --overlay:             rgba(0, 0, 0, 0.85);
+
+  /* ── Shadows (stronger in dark mode) ──────────────────────────────────────── */
+  --shadow-xs:           0 1px 2px 0 rgba(0, 0, 0, 0.20);
+  --shadow-sm:           0 1px 3px 0 rgba(0, 0, 0, 0.30), 0 1px 2px -1px rgba(0, 0, 0, 0.30);
+  --shadow-md:           0 4px 6px -1px rgba(0, 0, 0, 0.30), 0 2px 4px -2px rgba(0, 0, 0, 0.30);
+  --shadow-lg:           0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.35);
+  --shadow-xl:           0 20px 25px -5px rgba(0, 0, 0, 0.40), 0 8px 10px -6px rgba(0, 0, 0, 0.40);
+  --shadow-inner:        inset 0 2px 4px 0 rgba(0, 0, 0, 0.20);
+}
+
+/* ─── System Preference Fallback (no manual toggle set) ────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* ── Background & Surface ─────────────────────────────────────────────── */
+    --background:          #0a0a0a;
+    --background-subtle:   #111111;
+    --background-muted:    #1a1a1a;
+    --surface:             #141414;
+    --surface-raised:      #1f1f1f;
+    --surface-overlay:     #1f1f1f;
+
+    /* ── Foreground / Text ──────────────────────────────────────────────────── */
+    --foreground:          #fafafa;
+    --foreground-muted:    #a1a1aa;
+    --foreground-subtle:   #71717a;
+    --foreground-inverted: #0a0a0a;
+
+    /* ── Primary Brand ──────────────────────────────────────────────────────── */
+    --primary:             #3b9eff;
+    --primary-hover:       #60b0ff;
+    --primary-active:      #7dc0ff;
+    --primary-subtle:      #0f2340;
+    --primary-accent:      #1e3a5f;
+    --primary-foreground:  #ffffff;
+
+    /* ── Secondary ──────────────────────────────────────────────────────────── */
+    --secondary:           #27272a;
+    --secondary-hover:     #3f3f46;
+    --secondary-active:    #52525b;
+    --secondary-foreground:#fafafa;
+
+    /* ── Destructive / Danger ───────────────────────────────────────────────── */
+    --destructive:         #f87171;
+    --destructive-hover:   #fca5a5;
+    --destructive-active:  #fecaca;
+    --destructive-subtle:  #2a1515;
+    --destructive-accent:  #7f1d1d;
+    --destructive-foreground: #0a0a0a;
+
+    /* ── Success ────────────────────────────────────────────────────────────── */
+    --success:             #4ade80;
+    --success-hover:       #86efac;
+    --success-subtle:      #0f2a1a;
+    --success-accent:      #14532d;
+    --success-foreground:  #0a0a0a;
+
+    /* ── Warning ────────────────────────────────────────────────────────────── */
+    --warning:             #fbbf24;
+    --warning-hover:       #fcd34d;
+    --warning-subtle:      #2a1f00;
+    --warning-accent:      #78350f;
+    --warning-foreground:  #0a0a0a;
+
+    /* ── Info ───────────────────────────────────────────────────────────────── */
+    --info:                #38bdf8;
+    --info-hover:          #7dd3fc;
+    --info-subtle:         #0c1f2a;
+    --info-accent:         #0c4a6e;
+    --info-foreground:     #0a0a0a;
+
+    /* ── Border ─────────────────────────────────────────────────────────────── */
+    --border:              #27272a;
+    --border-strong:       #3f3f46;
+    --border-focus:        #3b9eff;
+
+    /* ── Input ──────────────────────────────────────────────────────────────── */
+    --input-background:    #141414;
+    --input-border:        #3f3f46;
+    --input-border-focus:  #3b9eff;
+    --input-border-error:  #f87171;
+    --input-placeholder:   #52525b;
+
+    /* ── Accent ─────────────────────────────────────────────────────────────── */
+    --accent:              #27272a;
+    --accent-foreground:   #fafafa;
+
+    /* ── Muted ──────────────────────────────────────────────────────────────── */
+    --muted:               #27272a;
+    --muted-foreground:    #a1a1aa;
+
+    /* ── Ring / Focus ───────────────────────────────────────────────────────── */
+    --ring:                #3b9eff;
+    --ring-offset:         #0a0a0a;
+
+    /* ── Overlay ────────────────────────────────────────────────────────────── */
+    --overlay:             rgba(0, 0, 0, 0.85);
+
+    /* ── Shadows ────────────────────────────────────────────────────────────── */
+    --shadow-xs:           0 1px 2px 0 rgba(0, 0, 0, 0.20);
+    --shadow-sm:           0 1px 3px 0 rgba(0, 0, 0, 0.30), 0 1px 2px -1px rgba(0, 0, 0, 0.30);
+    --shadow-md:           0 4px 6px -1px rgba(0, 0, 0, 0.30), 0 2px 4px -2px rgba(0, 0, 0, 0.30);
+    --shadow-lg:           0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.35);
+    --shadow-xl:           0 20px 25px -5px rgba(0, 0, 0, 0.40), 0 8px 10px -6px rgba(0, 0, 0, 0.40);
+    --shadow-inner:        inset 0 2px 4px 0 rgba(0, 0, 0, 0.20);
+  }
+}

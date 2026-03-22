@@ -1,0 +1,112 @@
+/**
+ * src/styles/overrides.css
+ * Developer-owned custom CSS overrides.
+ * Use this file for one-off style adjustments that don't belong in theme.css
+ * or in a component's own CSS module.
+ *
+ * Rules:
+ *   - NEVER hardcode colors here — always use var(--token-name) from theme.css
+ *   - Keep overrides minimal and well-documented
+ *   - Prefer component-level CSS modules for component-specific styles
+ *   - This file is DEVELOPER-OWNED — AI will never modify it
+ */
+
+/* ─── Global Resets & Normalizations ──────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin from common block elements */
+body,
+h1, h2, h3, h4, h5, h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Remove list styles on ul/ol elements with a list role */
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Prevent text size inflation on orientation change */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Smooth scrolling unless user prefers reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ─── Focus Visible ─────────────────────────────────────────────────────────── */
+
+/* Remove default outline and replace with custom focus ring */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Selection ────────────────────────────────────────────────────────────── */
+
+::selection {
+  background-color: var(--primary-subtle);
+  color: var(--primary);
+}
+
+/* ─── Scrollbar (Webkit) ────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground-subtle);
+}
+
+/* ─── Custom Developer Overrides ────────────────────────────────────────────── */
+/* TODO: Add project-specific overrides below this line */

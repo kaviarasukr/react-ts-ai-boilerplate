@@ -1,0 +1,39 @@
+/**
+ * src/styles/fonts.css
+ * Font imports and @font-face declarations for the design system.
+ * Primary: Inter (UI sans-serif) | Mono: JetBrains Mono (code/data)
+ *
+ * Both fonts are loaded from Google Fonts with font-display: swap
+ * to avoid invisible text during load (FOIT).
+ *
+ * TODO: For production, self-host fonts via next/font or a CDN to avoid
+ *       Google Fonts privacy implications and improve load performance.
+ */
+
+/* ─── Inter — Primary UI Font ─────────────────────────────────────────────── */
+/* Weights: 300 (light), 400 (regular), 500 (medium), 600 (semibold), 700 (bold) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ─── JetBrains Mono — Monospace / Code Font ──────────────────────────────── */
+/* Weights: 400 (regular), 500 (medium) */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── Base Font Application ────────────────────────────────────────────────── */
+html,
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── Monospace Elements ───────────────────────────────────────────────────── */
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}

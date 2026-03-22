@@ -1,0 +1,19 @@
+/**
+ * src/styles/index.css
+ * Import orchestrator — the single entry point for all global styles.
+ * Import this file once in src/index.tsx (or App.tsx).
+ *
+ * Import order matters:
+ *   1. fonts.css      — @font-face / Google Fonts (must be first)
+ *   2. theme.css      — CSS custom properties (tokens)
+ *   3. overrides.css  — Global resets + developer custom CSS
+ */
+
+/* 1. Fonts — loaded first so they are available when tokens reference them */
+@import './fonts.css';
+
+/* 2. Theme tokens — must come after fonts, before overrides */
+@import './theme.css';
+
+/* 3. Global resets and developer overrides */
+@import './overrides.css';
