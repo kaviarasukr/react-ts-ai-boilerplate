@@ -39,15 +39,27 @@ After every generation:
 
 ---
 
-## Git Commit Rules
+## Git Commit Message Rules
 
+Every commit message must:
+- Start with a prefix: `feat:`, `fix:`, `refactor:`, `style:`, `chore:`, `docs:`
+- Be specific about **what** changed and **why**
+- Be understandable to a new developer reading it cold
+- Format: `"prefix: [component/area] specific description"`
+
+**Good examples:**
+- `"feat: [LoginPage] add email/password form with validation and dark mode"`
+- `"fix: [manifest] add missing export for LoginPage component"`
+- `"chore: [deps] install lucide-react for icon support"`
+- `"docs: [DEVELOPER_HANDOFF] add API endpoints and integration guide"`
+
+**Bad examples:**
+- `"feat: boilerplate template"` ❌ too vague
+- `"updates"` ❌ meaningless
+- `"fix stuff"` ❌ no context
+
+Additional rules:
 - Always create a Git commit before making major changes
-- Use conventional commit prefixes:
-  - `feat:` — new feature
-  - `fix:` — bug fix
-  - `refactor:` — code restructure without behaviour change
-  - `style:` — formatting, CSS, no logic changes
-  - `chore:` — maintenance, dependency updates
 - Always commit after completing each component or feature
 - Never force push to the main branch
 
